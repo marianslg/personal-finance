@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated restore containing personal financial records
+/prisma/restore/finance-data.local.sql
+!.env.example

@@ -6,6 +6,7 @@ datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
+  schemas   = ["personal_finance"]
 }
 
 model Currency {
@@ -15,6 +16,8 @@ model Currency {
   snapshotPosition Int?
   snapshotVisible  Boolean    @default(true)
   snapshots        Snapshot[]
+
+  @@schema("personal_finance")
 }
 
 model Account {
@@ -24,6 +27,8 @@ model Account {
   snapshotVisible  Boolean    @default(true)
   snapshots        Snapshot[]
   createdAt        DateTime   @default(now())
+
+  @@schema("personal_finance")
 }
 
 model Snapshot {
@@ -36,4 +41,6 @@ model Snapshot {
   pricePerUnitUSD Decimal  @db.Decimal(30, 10) // cotización en USD al momento del snapshot
   notes           String?
   snapshotDate    DateTime @default(now()) // fecha para agrupar snapshots
+
+  @@schema("personal_finance")
 }
