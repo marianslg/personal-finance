@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/ui/card";
+import { isArsCurrency } from "./OverviewTable/utils";
 
 interface Currency {
   id: number;
@@ -20,10 +21,10 @@ interface Snapshot {
 interface PriceSimulatorProps {
   snapshots: Snapshot[];
   currencies: Currency[];
-  prices: { BTC: number; ETH: number };
+  prices: { BTC: number; ETH: number; arsPerUsdt: number };
 }
 
-const USD_PRICES: Record<string, number> = { USD: 1, USDT: 1, USDC: 1, DAI: 1, Pesos: 0.001 };
+const USD_PRICES: Record<string, number> = { USD: 1, USDT: 1, USDC: 1, DAI: 1 };
 
 const formatInteger = (value: number) =>
   Math.round(value).toLocaleString("de-DE");
@@ -68,6 +69,7 @@ export function PriceSimulator({ snapshots, currencies, prices }: PriceSimulator
       let price = USD_PRICES[code] || 1;
       if (code === "BTC") price = btcPrice;
       if (code === "ETH") price = ethPrice;
+      if (isArsCurrency(code)) price = prices.arsPerUsdt > 0 ? 1 / prices.arsPerUsdt : 0;
       total += qty * price;
     });
     return total;
